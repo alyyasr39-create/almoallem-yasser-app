@@ -3,40 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تطبيق المعلم ياسر أحمد</title>
+<title>مخزني</title>
 <style>
-*{box-sizing:border-box;font-family:sans-serif}
-body{margin:0;background:#f1f5f9;color:#111}
-header{background:#0f766e;color:#fff;padding:24px 16px;text-align:center;border-radius:0 0 24px 24px}
-header h1{margin:0;font-size:26px}
-header p{margin:8px 0 0;opacity:.9}
-.container{padding:16px;max-width:600px;margin:auto}
-.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.card h2{margin:0 0 8px;color:#0f766e}
-.card p{margin:0;line-height:1.7;color:#444}
-.btn{display:block;text-align:center;background:#0f766e;color:#fff;text-decoration:none;padding:14px;border-radius:12px;font-weight:bold;margin-top:10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mini{background:#ecfeff;border:1px solid #a7f3d0;border-radius:14px;padding:14px;text-align:center;font-weight:bold}
-footer{text-align:center;color:#888;padding:16px;font-size:13px}
+*{box-sizing:border-box;font-family:system-ui}
+body{margin:0;background:#f1f5f9;padding:12px}
+h1{text-align:center;color:#0f172a}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px #0001}
+input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:8px;font-size:16px}
+button{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}
+.add{width:100%;background:#16a34a;color:#fff;font-size:17px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #eee;padding:10px 0}
+.item:last-child{border:0}
+.small{color:#64748b;font-size:13px}
+.low{color:#dc2626;font-weight:700}
+.btns{display:flex;gap:6px}
+.sell{background:#2563eb;color:#fff}
+.del{background:#fee2e2;color:#dc2626}
+.stats{display:flex;gap:8px;text-align:center}
+.stats div{flex:1;background:#eff6ff;border-radius:12px;padding:10px}
+.stats b{font-size:20px;display:block}
 </style>
 </head>
 <body>
-<header>
-<h1>تطبيق المعلم ياسر أحمد</h1>
-<p>تعلم بسهولة .. تفوق بثقة</p>
-</header>
-<div class="container">
-<div class="card">
-<h2>أهلاً بيك يا بطل 👋</h2>
-<p>هنا هتلاقي كل الشروحات والمراجعات والواجبات في مكان واحد.</p>
-<a class="btn" href="#">ابدأ التعلم الآن</a>
+<h1>📦 مخزني</h1>
+
+<div class="card stats">
+<div><b id="count">0</b>منتج</div>
+<div><b id="totalQty">0</b>قطعة</div>
+<div><b id="totalVal">0</b>جنيه قيمة</div>
 </div>
-<div class="grid">
-<div class="mini">📚 الشروحات</div>
-<div class="mini">📝 الواجبات</div>
-<div class="mini">🎥 الفيديوهات</div>
-<div class="mini">🏆 المراجعات</div>
-</div>
+
 <div class="card">
-<h2>عن المعلم</h2>
-<p>المعلم ياسر أحمد - خبرة كبيرة في تبسيط المناهج وش
+<input id="name" placeholder="اسم المنتج">
+<input id="price" type="number" placeholder="السعر بالجنيه">
+<input id="qty" type="number" placeholder="الكمية">
+<input id="cat" placeholder="التصنيف (اختياري)">
+<button class="add" onclick="addProduct()">+ إضافة منتج</button>
+</div>
+
+<div class="card">
+<input id="search" placeholder="🔍 ابحث باسم المنتج..." oninput="render()">
+<div id="list"></div>
+</div>
+
+<script>
+let products = JSON.parse(localStorage.getItem('makhzani') || '[]');
+function save(){ localStorage.setItem('makhzani', JSON.stringify(products)); render(); }
+function addProduct(){
+  let n = document.getElementById('name').value.trim();
+  let p = Number(document.getElementById('price').value);
+  let q = Number(document.getElementById('qty').value);
+  let c = document.getElementById('cat').value.trim();
+  if(!n || !p || !q) return alert('اكتب الاسم والسعر والكمية');
+  products.push({id:Date.now(), name:n, price:p, qty:q, cat:c});
+  document.getElementById('name').value='';
+  document.getElementById('price').value='';
+  document.getElementById('qty').value='';
+  document.getElementById('cat').value='';
+  save();
+}
+function sell(id){
+  let pr = products.find(x=>x.id===id);
+  if(pr.qty>0){ pr.qty--; save(); }
+  else alert('الكمية خلصت!');
+}
+function del(id){
+  if(confirm('تحذف المنتج ده؟')){ products = products.filter(x=>x.id!==id); save(); }
+}
+function render(){
+  let s = document.getElementById('search').value.toLowerCase();
+  let list = products.filter(x=>x.name.toLowerCase().includes(s));
+  document.getElementById('count').textContent = products.length;
+  document.getElementById('totalQty').textContent = products.reduce((a,x)=>a+x.qty,0);
+  document.getElementById('totalVal').textContent = products.reduce((a,x)=>a+x.qty*x.price,0);
+  document.getElementById('list').innerHTML = list.length ? list.map(p=>`
+    <div class="item">
+      <div><b>${p.name}</b><div class="small">${p.price} جنيه - ${p.cat||'بدون تصنيف'}</div>
+      <div class="${p.qty<=3?'low':''}">الكمية: ${p.qty} ${p.qty<=3?'( قرب يخلص! )':''}</div></div>
+      <div class="btns"><button class="sell" onclick="sell(${p.id})">بيع -1</button><button class="del" onclick="del(${p.id})">حذف</button></div>
+    </div>`).join('') : '<p style="text-align:center;color:#94a3b8">مفيش منتجات لسه</p>';
+}
