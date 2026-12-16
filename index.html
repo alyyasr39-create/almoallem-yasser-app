@@ -3,83 +3,218 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مخزني</title>
+<title>المعلم ياسر أحمد</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui}
-body{margin:0;background:#f1f5f9;padding:12px}
-h1{text-align:center;color:#0f172a}
-.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px #0001}
-input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:8px;font-size:16px}
-button{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}
-.add{width:100%;background:#16a34a;color:#fff;font-size:17px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #eee;padding:10px 0}
+body{margin:0;background:#eef2f7;padding-bottom:95px}
+.header{background:#2563eb;color:#fff;border-radius:0 0 28px 28px;padding:22px 16px 26px}
+.header h1{margin:0;font-size:24px}
+.header p{margin:6px 0 0;opacity:.9;font-size:14px}
+.wrap{padding:14px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.row h2{margin:0;font-size:20px}
+.row span{color:#94a3b8;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.card{background:#fff;border-radius:16px;padding:16px;text-align:center;box-shadow:0 2px 8px #0001}
+.card b{font-size:26px;display:block}
+.card span{color:#64748b;font-size:13px}
+.cat{background:#fff;border-radius:16px;padding:18px;text-align:center;box-shadow:0 2px 8px #0001}
+.cat div{font-size:36px}
+.cat b{display:block;margin-top:8px}
+.cat span{color:#94a3b8;font-size:13px}
+.box{background:#fff;border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 2px 8px #0001}
+input,select,textarea{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:8px;font-size:15px}
+textarea{min-height:90px}
+button{border:0;border-radius:12px;padding:12px;font-weight:700;cursor:pointer}
+.add{width:100%;background:#16a34a;color:#fff;font-size:16px}
+.addCat{background:#eff6ff;color:#2563eb}
+.item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f1f5f9;padding:10px 0;gap:8px}
 .item:last-child{border:0}
-.small{color:#64748b;font-size:13px}
-.low{color:#dc2626;font-weight:700}
-.btns{display:flex;gap:6px}
-.sell{background:#2563eb;color:#fff}
-.del{background:#fee2e2;color:#dc2626}
-.stats{display:flex;gap:8px;text-align:center}
-.stats div{flex:1;background:#eff6ff;border-radius:12px;padding:10px}
-.stats b{font-size:20px;display:block}
+.small{color:#64748b;font-size:12px}
+.sell{background:#2563eb;color:#fff;padding:8px 12px}
+.del{background:#fee2e2;color:#dc2626;padding:8px 12px}
+.pay{background:#16a34a;color:#fff;padding:8px 12px}
+.wa{background:#25D366;color:#fff;padding:8px 12px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0 14px;border-top:1px solid #eee}
+.nav div{text-align:center;color:#94a3b8;font-size:12px;cursor:pointer;flex:1}
+.nav .active{color:#2563eb}
+.nav b{font-size:20px;display:block}
+.hidden{display:none}
+.debt{color:#dc2626;font-weight:700}
+.green{color:#16a34a;font-weight:700}
+.hint{color:#64748b;font-size:12px}
+.codeBox{background:#0f172a;color:#4ade80;padding:12px;border-radius:12px;word-break:break-all;font-size:13px;min-height:60px}
 </style>
 </head>
 <body>
-<h1>📦 مخزني</h1>
 
-<div class="card stats">
-<div><b id="count">0</b>منتج</div>
-<div><b id="totalQty">0</b>قطعة</div>
-<div><b id="totalVal">0</b>جنيه قيمة</div>
+<div class="header">
+<h1>المعلم ياسر أحمد</h1>
+<p>الأدوات الصحية وأدوات الكهرباء</p>
+<p>إدارة: على ياسر وزياد ياسر</p>
 </div>
 
-<div class="card">
-<input id="name" placeholder="اسم المنتج">
-<input id="price" type="number" placeholder="السعر بالجنيه">
-<input id="qty" type="number" placeholder="الكمية">
-<input id="cat" placeholder="التصنيف (اختياري)">
-<button class="add" onclick="addProduct()">+ إضافة منتج</button>
+<div class="wrap" id="page-home">
+<div class="row"><h2>ملخص المحل</h2><span>نظرة سريعة</span></div>
+<div class="grid">
+<div class="card"><span>عدد الأصناف</span><b id="c1">0</b></div>
+<div class="card"><span>إجمالي الكميات</span><b id="c2">0</b></div>
+<div class="card"><span>أصناف منخفضة</span><b id="c3">0</b></div>
+<div class="card"><span>فلوس بره عند الناس</span><b id="c4" style="color:#dc2626">0</b></div>
 </div>
-
-<div class="card">
-<input id="search" placeholder="🔍 ابحث باسم المنتج..." oninput="render()">
+<div class="row" style="margin-top:18px"><h2>الأقسام الرئيسية</h2><button class="addCat" onclick="addCat()">+ قسم جديد</button></div>
+<div class="grid" id="cats"></div>
+<div class="box">
+<h3 style="margin:0 0 10px">إضافة منتج سريع</h3>
+<input id="pname" placeholder="اسم المنتج">
+<input id="pprice" type="number" placeholder="السعر بالجنيه">
+<input id="pqty" type="number" placeholder="الكمية">
+<input id="pcat" placeholder="القسم: الأدوات الصحية أو أدوات الكهرباء">
+<button class="add" onclick="addP()">+ إضافة منتج</button>
+</div>
+<div class="box">
+<input id="search" placeholder="🔍 ابحث..." oninput="render()">
 <div id="list"></div>
+</div>
+</div>
+
+<div class="wrap hidden" id="page-bills">
+<h2>🧾 الفواتير</h2>
+<div class="box">
+<input id="bName" placeholder="اسم الزبون">
+<input id="bItems" placeholder="المنتجات - مثلا: حنفية + محبس">
+<input id="bTotal" type="number" placeholder="إجمالي الفاتورة">
+<select id="bType"><option value="كاش">دفع كاش</option><option value="آجل">آجل / قسط</option></select>
+<button class="add" onclick="addBill()">+ إضافة فاتورة</button>
+</div>
+<div class="box" id="billsList"></div>
+</div>
+
+<div class="wrap hidden" id="page-people">
+<h2>👥 حسابات الناس - القسط</h2>
+<div class="box" style="background:#fef2f2"><b>إجمالي اللي بره عند الناس: <span id="totalDebt" class="debt">0</span> جنيه</b></div>
+<div class="box">
+<input id="dName" placeholder="اسم الزبون">
+<input id="dPhone" placeholder="رقم التليفون - مثال: 01012345678">
+<input id="dTotal" type="number" placeholder="عليه كام؟ إجمالي المبلغ">
+<input id="dPaid" type="number" placeholder="دفع كام؟">
+<button class="add" onclick="addDebt()">+ إضافة حساب</button>
+</div>
+<div class="box" id="debtsList"></div>
+</div>
+
+<div class="wrap hidden" id="page-moves">
+<h2>الحركات</h2>
+<div class="box" id="moves">مفيش حركات لسه</div>
+</div>
+
+<div class="wrap hidden" id="page-set">
+<h2>الإعدادات</h2>
+<div class="box"><p>اسم المحل: المعلم ياسر أحمد</p><p>الإدارة: على ياسر وزياد ياسر</p></div>
+
+<div class="box">
+<h3 style="margin:0 0 8px">🔑 نقل البيانات بكود - زي ببجي</h3>
+<p class="hint">من الموبايل القديم دوس توليد كود وابعت الكود واتساب للموبايل التاني، والموبايل التاني يلصق الكود هنا ويدوس استقبال</p>
+<button style="background:#2563eb;color:#fff;width:100%" onclick="genCode()">🔑 توليد كود النقل</button>
+<div class="codeBox" id="codeOut" style="margin-top:10px">الكود هيظهر هنا...</div>
+<button style="background:#16a34a;color:#fff;width:100%;margin-top:8px" onclick="copyCode()">📋 نسخ الكود</button>
+<hr>
+<p><b>عندك كود من موبايل تاني؟ الصقه هنا:</b></p>
+<textarea id="codeIn" placeholder="الصق الكود هنا..."></textarea>
+<button style="background:#f59e0b;color:#fff;width:100%" onclick="importCode()">📥 استقبال الكود وتنزيل البيانات</button>
+<p class="hint">هيضيف الأصناف والفواتير وحسابات الناس اللي في الكود على الموبايل ده، ومش هيمسح القديم.</p>
+</div>
+
+<div class="box">
+<h3 style="margin:0 0 8px">💬 رسالة المطالبة</h3>
+<p class="hint">تقدر تستخدم: {الاسم} - {الباقي} - {الاجمالي} - {المدفوع}</p>
+<textarea id="msgTemplate"></textarea>
+<button class="add" onclick="saveTemplate()">💾 حفظ الرسالة</button>
+<button style="background:#eff6ff;color:#2563eb;width:100%;margin-top:8px" onclick="resetTemplate()">ارجع للرسالة الأصلية</button>
+<div class="box" style="background:#f8fafc"><b>معاينة:</b><div id="preview" style="margin-top:8px"></div></div>
+</div>
+<div class="box"><button style="background:#fee2e2;color:#dc2626;width:100%" onclick="clearAll()">مسح كل البيانات</button></div>
+</div>
+
+<div class="nav">
+<div class="active" onclick="show('home',this)"><b>🏠</b>الرئيسية</div>
+<div onclick="show('bills',this)"><b>🧾</b>الفواتير</div>
+<div onclick="show('people',this)"><b>👥</b>الناس</div>
+<div onclick="show('moves',this)"><b>☰</b>الحركات</div>
+<div onclick="show('set',this)"><b>⚙️</b>الإعدادات</div>
 </div>
 
 <script>
-let products = JSON.parse(localStorage.getItem('makhzani') || '[]');
-function save(){ localStorage.setItem('makhzani', JSON.stringify(products)); render(); }
-function addProduct(){
-  let n = document.getElementById('name').value.trim();
-  let p = Number(document.getElementById('price').value);
-  let q = Number(document.getElementById('qty').value);
-  let c = document.getElementById('cat').value.trim();
-  if(!n || !p || !q) return alert('اكتب الاسم والسعر والكمية');
-  products.push({id:Date.now(), name:n, price:p, qty:q, cat:c});
-  document.getElementById('name').value='';
-  document.getElementById('price').value='';
-  document.getElementById('qty').value='';
-  document.getElementById('cat').value='';
-  save();
+let products=JSON.parse(localStorage.getItem('yasser')||'[]');
+let moves=JSON.parse(localStorage.getItem('yasser_moves')||'[]');
+let cats=JSON.parse(localStorage.getItem('yasser_cats')||'["الأدوات الصحية","أدوات الكهرباء"]');
+let bills=JSON.parse(localStorage.getItem('yasser_bills')||'[]');
+let debts=JSON.parse(localStorage.getItem('yasser_debts')||'[]');
+let defaultMsg="السلام عليكم يا {الاسم}، معاك محل المعلم ياسر أحمد.\nبنفكرك إن باقي عليك {الباقي} جنيه من إجمالي {الاجمالي} جنيه، ودفعت {المدفوع} جنيه.\nيا ريت لو تقدر تعدي علينا في أقرب وقت، وشكراً ليك ❤️";
+let msgTemplate=localStorage.getItem('yasser_msg')||defaultMsg;
+function save(){localStorage.setItem('yasser',JSON.stringify(products));localStorage.setItem('yasser_moves',JSON.stringify(moves));localStorage.setItem('yasser_cats',JSON.stringify(cats));localStorage.setItem('yasser_bills',JSON.stringify(bills));localStorage.setItem('yasser_debts',JSON.stringify(debts));localStorage.setItem('yasser_msg',msgTemplate);render();}
+function show(p,el){document.querySelectorAll('.wrap').forEach(x=>x.classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');document.querySelectorAll('.nav div').forEach(x=>x.classList.remove('active'));el.classList.add('active');}
+function addCat(){let n=prompt('اسم القسم الجديد:');if(n){cats.push(n);save();}}
+function addP(){let n=document.getElementById('pname').value.trim(),pr=Number(document.getElementById('pprice').value),q=Number(document.getElementById('pqty').value),c=document.getElementById('pcat').value.trim()||'الأدوات الصحية';if(!n||!pr||!q) return alert('كمل البيانات');products.push({id:Date.now(),name:n,price:pr,qty:q,cat:c});if(!cats.includes(c)) cats.push(c);moves.unshift(n+' - إضافة '+q);document.getElementById('pname').value='';document.getElementById('pprice').value='';document.getElementById('pqty').value='';document.getElementById('pcat').value='';save();}
+function sell(id){let p=products.find(x=>x.id===id);if(p.qty>0){p.qty--;moves.unshift(p.name+' - بيع 1');save();}else alert('خلص!');}
+function del(id){if(confirm('تحذف؟')){products=products.filter(x=>x.id!==id);save();}}
+function clearAll(){if(confirm('تمسح كل حاجة؟')){products=[];moves=[];bills=[];debts=[];save();}}
+function addBill(){let n=document.getElementById('bName').value.trim(),it=document.getElementById('bItems').value.trim(),t=Number(document.getElementById('bTotal').value),ty=document.getElementById('bType').value;if(!n||!t) return alert('اكتب اسم الزبون والإجمالي');bills.unshift({id:Date.now(),name:n,items:it,total:t,type:ty,date:new Date().toLocaleDateString('ar-EG')});if(ty==='آجل'){debts.unshift({id:Date.now(),name:n,phone:'',total:t,paid:0});}moves.unshift('فاتورة '+ty+' - '+n+' - '+t+' جنيه');document.getElementById('bName').value='';document.getElementById('bItems').value='';document.getElementById('bTotal').value='';save();alert('اتسجلت الفاتورة');}
+function addDebt(){let n=document.getElementById('dName').value.trim(),ph=document.getElementById('dPhone').value.trim(),t=Number(document.getElementById('dTotal').value),pd=Number(document.getElementById('dPaid').value||0);if(!n||!t) return alert('اكتب الاسم والمبلغ');debts.unshift({id:Date.now(),name:n,phone:ph,total:t,paid:pd});document.getElementById('dName').value='';document.getElementById('dPhone').value='';document.getElementById('dTotal').value='';document.getElementById('dPaid').value='';save();}
+function payDebt(id){let d=debts.find(x=>x.id===id);let v=Number(prompt('دفع كام؟',''));if(v){d.paid+=v;moves.unshift(d.name+' دفع قسط '+v+' جنيه');if(d.paid>=d.total) alert('خلص حسابه 🎉');save();}}
+function delDebt(id){if(confirm('تحذف الحساب؟')){debts=debts.filter(x=>x.id!==id);save();}}
+function delBill(id){if(confirm('تحذف الفاتورة؟')){bills=bills.filter(x=>x.id!==id);save();}}
+function buildMsg(d){let rem=d.total-d.paid;return msgTemplate.replaceAll('{الاسم}',d.name).replaceAll('{الباقي}',rem).replaceAll('{الاجمالي}',d.total).replaceAll('{المدفوع}',d.paid);}
+function sendMsg(id){let d=debts.find(x=>x.id===id);let msg=buildMsg(d);let phone=(d.phone||'').replace(/[^0-9]/g,'');if(phone.startsWith('0')) phone='20'+phone.slice(1);if(phone){window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank');}else{let p=prompt('اكتب رقم الواتساب بتاع '+d.name);if(p){d.phone=p;save();sendMsg(id);}else{navigator.clipboard.writeText(msg);alert('اتنسخت الرسالة:\n\n'+msg);}}moves.unshift('تم إرسال مطالبة لـ '+d.name);save();}
+function saveTemplate(){msgTemplate=document.getElementById('msgTemplate').value;save();alert('اتحفظت الرسالة ✅');}
+function resetTemplate(){msgTemplate=defaultMsg;document.getElementById('msgTemplate').value=msgTemplate;save();}
+function genCode(){
+let data={v:1,products:products,bills:bills,debts:debts,cats:cats,msg:msgTemplate};
+let code=btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+document.getElementById('codeOut').textContent=code;
+return code;
 }
-function sell(id){
-  let pr = products.find(x=>x.id===id);
-  if(pr.qty>0){ pr.qty--; save(); }
-  else alert('الكمية خلصت!');
+function copyCode(){
+let c=document.getElementById('codeOut').textContent;
+if(!c||c.includes('هيظهر')){c=genCode();}
+navigator.clipboard.writeText(c).then(()=>alert('اتنسخ الكود ✅ ابعته واتساب للموبايل التاني'));
 }
-function del(id){
-  if(confirm('تحذف المنتج ده؟')){ products = products.filter(x=>x.id!==id); save(); }
+function importCode(){
+let c=document.getElementById('codeIn').value.trim();
+if(!c) return alert('الصق الكود الأول');
+try{
+let data=JSON.parse(decodeURIComponent(escape(atob(c))));
+if(!data.products) return alert('الكود ده غلط');
+if(confirm('هنضيف '+data.products.length+' صنف و '+data.debts.length+' حساب و '+data.bills.length+' فاتورة. موافق؟')){
+products=products.concat(data.products||[]);
+bills=bills.concat(data.bills||[]);
+debts=debts.concat(data.debts||[]);
+(data.cats||[]).forEach(x=>{if(!cats.includes(x)) cats.push(x);});
+if(data.msg) msgTemplate=data.msg;
+save();alert('تم ✅ كل حاجة اتنقلت');
+document.getElementById('codeIn').value='';
+}
+}catch(e){alert('الكود ده مش صح، انسخه كامل من الأول للآخر');}
 }
 function render(){
-  let s = document.getElementById('search').value.toLowerCase();
-  let list = products.filter(x=>x.name.toLowerCase().includes(s));
-  document.getElementById('count').textContent = products.length;
-  document.getElementById('totalQty').textContent = products.reduce((a,x)=>a+x.qty,0);
-  document.getElementById('totalVal').textContent = products.reduce((a,x)=>a+x.qty*x.price,0);
-  document.getElementById('list').innerHTML = list.length ? list.map(p=>`
-    <div class="item">
-      <div><b>${p.name}</b><div class="small">${p.price} جنيه - ${p.cat||'بدون تصنيف'}</div>
-      <div class="${p.qty<=3?'low':''}">الكمية: ${p.qty} ${p.qty<=3?'( قرب يخلص! )':''}</div></div>
-      <div class="btns"><button class="sell" onclick="sell(${p.id})">بيع -1</button><button class="del" onclick="del(${p.id})">حذف</button></div>
-    </div>`).join('') : '<p style="text-align:center;color:#94a3b8">مفيش منتجات لسه</p>';
+let s=(document.getElementById('search').value||'').toLowerCase();
+document.getElementById('c1').textContent=products.length;
+document.getElementById('c2').textContent=products.reduce((a,x)=>a+x.qty,0);
+document.getElementById('c3').textContent=products.filter(x=>x.qty<=3).length;
+let debtTotal=debts.reduce((a,x)=>a+(x.total-x.paid),0);
+document.getElementById('c4').textContent=debtTotal;
+document.getElementById('totalDebt').textContent=debtTotal;
+document.getElementById('msgTemplate').value=msgTemplate;
+document.getElementById('preview').innerText=buildMsg({name:'أحمد',total:1000,paid:300});
+document.getElementById('cats').innerHTML=cats.map(c=>{let count=products.filter(x=>x.cat===c).length;let icon=c.includes('صح')?'🚰':'💡';return `<div class="cat" onclick="document.getElementById('search').value='${c}';render();window.scrollTo(0,600)"><div>${icon}</div><b>${c}</b><span>${count} صنف</span></div>`}).join('');
+let list=products.filter(x=>x.name.toLowerCase().includes(s)||x.cat.includes(s));
+document.getElementById('list').innerHTML=list.length?list.map(p=>`<div class="item"><div><b>${p.name}</b><div class="small">${p.cat} - ${p.price} جنيه - الكمية: ${p.qty}</div></div><div><button class="sell" onclick="sell(${p.id})">بيع</button> <button class="del" onclick="del(${p.id})">حذف</button></div></div>`).join(''):'<p style="text-align:center;color:#94a3b8">مفيش منتجات</p>';
+document.getElementById('moves').innerHTML=moves.length?moves.map(m=>`<div style="padding:8px 0;border-bottom:1px solid #eee">${m}</div>`).join(''):'مفيش حركات لسه';
+document.getElementById('billsList').innerHTML=bills.length?bills.map(b=>`<div class="item"><div><b>${b.name} - ${b.total} جنيه</b><div class="small">${b.items||''} | ${b.type} | ${b.date}</div></div><button class="del" onclick="delBill(${b.id})">حذف</button></div>`).join(''):'<p style="text-align:center;color:#94a3b8">مفيش فواتير لسه</p>';
+document.getElementById('debtsList').innerHTML=debts.length?debts.map(d=>{let rem=d.total-d.paid;return `<div class="item"><div><b>${d.name}</b><div class="small">${d.phone||'بدون رقم'}</div><div class="small">إجمالي: ${d.total} - دفع: <span class="green">${d.paid}</span> - باقي: <span class="debt">${rem}</span></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="wa" onclick="sendMsg(${d.id})">💬 مطالبة</button><button class="pay" onclick="payDebt(${d.id})">دفع قسط</button><button class="del" onclick="delDebt(${d.id})">حذف</button></div></div>`}).join(''):'<p style="text-align:center;color:#94a3b8">مفيش حسابات لسه</p>';
 }
+render();
+</script>
+</body>
+                                                                                         </html>
+
