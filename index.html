@@ -5,257 +5,121 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>محل المعلم</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui}
-body{margin:0;background:#eef2f7;padding-bottom:95px}
-.header{background:linear-gradient(135deg,#1e40af,#2563eb,#0ea5e9);color:#fff;border-radius:0 0 28px 28px;padding:26px 16px 28px;text-align:center;box-shadow:0 4px 20px #2563eb44}
-.header h1{margin:0;font-size:34px;font-weight:900;letter-spacing:1px;text-shadow:0 2px 8px #0003}
-.header p{margin:6px 0 0;opacity:.95;font-size:15px;font-weight:700}
-.header .sub{font-size:13px;opacity:.85}
-.wrap{padding:14px}
-.row{display:flex;justify-content:space-between;align-items:center}
-.row h2{margin:0;font-size:20px}
-.row span{color:#94a3b8;font-size:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.card{background:#fff;border-radius:16px;padding:16px;text-align:center;box-shadow:0 2px 8px #0001}
-.card b{font-size:26px;display:block}
-.card span{color:#64748b;font-size:13px}
-.box{background:#fff;border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 2px 8px #0001}
-input,select,textarea{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:8px;font-size:15px}
-textarea{min-height:90px}
-button{border:0;border-radius:12px;padding:12px;font-weight:700;cursor:pointer}
-.add{width:100%;background:#16a34a;color:#fff;font-size:16px}
-.item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f1f5f9;padding:10px 0;gap:8px}
-.item:last-child{border:0}
-.small{color:#64748b;font-size:12px}
-.sell{background:#2563eb;color:#fff;padding:8px 12px}
-.del{background:#fee2e2;color:#dc2626;padding:8px 12px}
-.pay{background:#16a34a;color:#fff;padding:8px 12px}
-.wa{background:#25D366;color:#fff;padding:8px 12px}
-.edit{background:#fef3c7;color:#92400e;padding:8px 12px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0 14px;border-top:1px solid #eee}
-.nav div{text-align:center;color:#94a3b8;font-size:11px;cursor:pointer;flex:1}
-.nav .active{color:#2563eb}
-.nav b{font-size:20px;display:block}
-.hidden{display:none}
-.debt{color:#dc2626;font-weight:700}
-.green{color:#16a34a;font-weight:700}
-.hint{color:#64748b;font-size:12px}
-.codeBox{background:#0f172a;color:#4ade80;padding:12px;border-radius:12px;word-break:break-all;font-size:13px;min-height:60px}
-.searchBig{font-size:17px;border:2px solid #2563eb;background:#fff}
-.supCard{border:2px solid #e2e8f0;border-radius:16px;padding:12px;margin-bottom:12px;background:#fff}
-.billCard{border:2px solid #e2e8f0;border-radius:16px;padding:12px;margin-bottom:10px;background:#f8fafc}
-.billHead{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 30px;gap:6px;font-size:12px;font-weight:700;color:#64748b;text-align:center;padding:4px 0}
-.billRow{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 30px;gap:6px;align-items:center;padding:6px 0;border-top:1px solid #e2e8f0}
-.mini{padding:8px 4px !important;margin:0 !important;text-align:center;font-size:14px;font-weight:700}
-.miniName{padding:8px 6px !important;margin:0 !important;font-size:14px;font-weight:700}
-.totalBox{background:#eff6ff;border-radius:12px;padding:10px;margin-top:10px;font-weight:800}
+*{box-sizing:border-box;font-family:system-ui,Tahoma}
+body{margin:0;background:#f1f5f9;color:#0f172a;padding-bottom:90px}
+header{background:#0f766e;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;font-size:13px;opacity:.9}
+.wrap{padding:12px;max-width:700px;margin:auto}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px #0001}
+h3{margin:0 0 10px}
+input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:8px;font-size:15px}
+button{width:100%;padding:12px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:8px}
+button.gray{background:#e2e8f0;color:#0f172a}
+button.red{background:#dc2626}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid #e2e8f0;padding:7px;text-align:center}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;z-index:20}
+nav button{background:none;color:#64748b;font-size:12px;padding:8px 2px;margin:0;border-radius:0}
+nav button.active{color:#0f766e;border-top:3px solid #0f766e}
+.small{font-size:12px;color:#64748b}
+.badge{display:inline-block;background:#dcfce7;color:#166534;padding:2px 8px;border-radius:20px;font-size:12px}
+.badge2{background:#fee2e2;color:#991b1b}
 </style>
 </head>
 <body>
+<header><h1>محل المعلم</h1><p>إدارة: أبو علي وأولاده</p></header>
 
-<div class="header">
-<h1>محل المعلم</h1>
-<p>الأدوات الصحية وأدوات الكهرباء</p>
-<p class="sub">إدارة: أبو علي وأولاده</p>
-</div>
-
-<div class="wrap" id="page-home">
-<div class="row"><h2>ملخص المحل</h2><span>نظرة سريعة</span></div>
-<div class="grid">
-<div class="card"><span>عدد الأصناف</span><b id="c1">0</b></div>
-<div class="card"><span>فلوس بره عند الناس</span><b id="c4" style="color:#dc2626">0</b></div>
-<div class="card"><span>فلوس عليا للتجار</span><b id="c5" style="color:#ea580c">0</b></div>
-<div class="card"><span>عدد التجار</span><b id="c6">0</b></div>
-</div>
-<div class="box">
-<h3 style="margin:0 0 10px">🔍 بحث سريع عن أي منتج</h3>
-<input id="search" class="searchBig" placeholder="🔍 اكتب اسم المنتج هنا..." oninput="render()">
-<div id="list"></div>
-</div>
-<div class="box">
-<h3 style="margin:0 0 10px">إضافة منتج</h3>
-<input id="pname" placeholder="اسم المنتج">
-<input id="pbuy" type="number" placeholder="سعر الشراء - اللي اشتريت بيه">
-<input id="psell" type="number" placeholder="سعر البيع الأساسي">
-<input id="pqty" type="number" placeholder="الكمية">
-<button class="add" onclick="addP()">+ إضافة منتج</button>
-</div>
+<div id="page-home" class="wrap">
+<div class="card"><h3>📊 ملخص المحل</h3><div id="summary"></div><div class="small" id="todayDate"></div></div>
+<div class="card"><h3>🔍 بحث في المخزن</h3><input id="searchProd" placeholder="ابحث باسم المنتج..." oninput="render()"></div>
+<div class="card"><h3>➕ إضافة منتج</h3>
+<input id="pName" placeholder="اسم المنتج - مثال: حنفية">
+<div class="row"><input id="pBuy" type="number" placeholder="سعر الشراء"><input id="pSell" type="number" placeholder="سعر البيع"></div>
+<input id="pQty" type="number" placeholder="الكمية">
+<button onclick="addProduct()">+ إضافة منتج</button></div>
+<div class="card"><h3>📦 المخزن</h3><div id="products"></div></div>
 </div>
 
-<div class="wrap hidden" id="page-bills">
-<h2>🧾 الفواتير</h2>
-<div class="box">
-<input id="bName" placeholder="اسم الزبون">
-<input id="bSearch" placeholder="🔍 ابحث عن منتج وضيفه للفاتورة..." oninput="searchForBill()">
-<div id="billSearchRes"></div>
-<div style="background:#fff7ed;border-radius:12px;padding:10px;margin-top:10px">
-<b>➕ إضافة بند يدوي - مش موجود في المخزن</b>
-<div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;margin-top:8px">
-<input id="mName" placeholder="اسم البند">
-<input id="mQty" type="number" placeholder="العدد" value="1">
-<input id="mSize" placeholder="المقاس - مثلا: 5">
-</div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-<input id="mPrice" type="number" placeholder="سعر الواحدة">
-<button style="background:#2563eb;color:#fff" onclick="addManual()">+ ضيف البند</button>
-</div>
-</div>
-<div id="billItems" style="margin-top:12px"></div>
-<div style="background:#fef3c7;border-radius:12px;padding:12px;margin-top:10px">
-<label><b>💰 خصم على الفاتورة (جنيه)</b></label>
-<input id="bDiscount" type="number" placeholder="اكتب الخصم - مثلا: 50" value="0" oninput="renderBillItems()">
-</div>
-<div class="totalBox">
-<div style="display:flex;justify-content:space-between"><span>المجموع قبل الخصم:</span><span id="billSub">0 جنيه</span></div>
-<div style="display:flex;justify-content:space-between;color:#dc2626"><span>الخصم:</span><span id="billDiscShow">0 جنيه</span></div>
-<div style="display:flex;justify-content:space-between;font-size:20px"><span>الإجمالي النهائي:</span><span id="billTotal">0 جنيه</span></div>
-</div>
-<select id="bType"><option value="كاش">دفع كاش</option><option value="آجل">آجل / قسط</option></select>
-<button class="add" onclick="addBill()">+ حفظ الفاتورة</button>
-<button style="background:linear-gradient(135deg,#1e40af,#2563eb);color:#fff;width:100%;margin-top:8px;font-size:16px" onclick="makeInvoiceImage()">🖼️ اعمل فاتورة صورة شيك وابعتها</button>
-<button style="background:#fee2e2;color:#dc2626;width:100%;margin-top:8px" onclick="clearBill()">🗑️ امسح الفاتورة دي وابدأ من جديد</button>
-</div>
-<div class="box" id="billsList"></div>
-<canvas id="invCanvas" width="800" height="1100" style="display:none"></canvas>
+<div id="page-bills" class="wrap" style="display:none">
+<div class="card"><h3>🧾 فاتورة جديدة</h3>
+<input id="bCust" placeholder="اسم الزبون - مثال: علي">
+<input id="bSearch" placeholder="ابحث عن منتج وضيفه للفاتورة - مثال: حنفية" oninput="showSearch()">
+<div id="searchRes"></div>
+<table><thead><tr><th>المنتج</th><th>العدد</th><th>المقاس</th><th>السعر</th><th>الإجمالي</th><th></th></tr></thead><tbody id="billItems"></tbody></table>
+<div style="text-align:left;font-weight:800;font-size:18px;margin:10px 0">الإجمالي: <span id="billTotal">0</span> جنيه</div>
+<input id="bPaid" type="number" placeholder="المدفوع - لو دفع كله اكتب نفس الإجمالي">
+<button onclick="saveBill()">+ حفظ الفاتورة</button>
+<button class="gray" onclick="makeImage()">🖼️ اعمل فاتورة صورة شيك وابعتها</button>
+<div id="billImg"></div></div>
+<div class="card"><h3>📋 الفواتير القديمة</h3><div id="billsList"></div></div>
 </div>
 
-<div class="wrap hidden" id="page-people">
-<h2>👥 حسابات الناس - القسط</h2>
-<div class="box" style="background:#fef2f2"><b>إجمالي اللي بره عند الناس: <span id="totalDebt" class="debt">0</span> جنيه</b></div>
-<div class="box">
-<input id="dName" placeholder="اسم الزبون">
-<input id="dPhone" placeholder="رقم التليفون - مثال: 01012345678">
-<input id="dTotal" type="number" placeholder="عليه كام؟ إجمالي المبلغ">
-<input id="dPaid" type="number" placeholder="دفع كام؟">
-<button class="add" onclick="addDebt()">+ إضافة حساب</button>
-</div>
-<div class="box" id="debtsList"></div>
+<div id="page-people" class="wrap" style="display:none">
+<div class="card"><h3>👥 الناس - الزباين والديون</h3><input id="personName" placeholder="اسم الشخص"><input id="personPhone" placeholder="رقم التليفون"><button onclick="addPerson()">+ إضافة شخص</button><div id="peopleList"></div></div>
 </div>
 
-<div class="wrap hidden" id="page-suppliers">
-<h2>🏭 التجار اللي بشتري منهم</h2>
-<div class="box" style="background:#fff7ed"><b>إجمالي اللي عليا للتجار: <span id="totalSup" style="color:#ea580c">0</span> جنيه</b></div>
-<div class="box">
-<h3 style="margin:0 0 10px">+ تاجر جديد</h3>
-<input id="sName" placeholder="اسم التاجر">
-<input id="sPhone" placeholder="رقم التاجر">
-<button class="add" onclick="addSupplier()">+ إضافة تاجر</button>
-</div>
-<div class="box">
-<h3 style="margin:0 0 10px">+ فاتورة شراء من تاجر</h3>
-<select id="sSelect"></select>
-<input id="sItems" placeholder="البضاعة - مثلا: 20 حنفية + 10 محبس">
-<input id="sTotal" type="number" placeholder="إجمالي فاتورة الشراء">
-<input id="sPaid" type="number" placeholder="دفعت كام منها؟">
-<button style="background:#ea580c;color:#fff;width:100%" onclick="addSupBill()">+ إضافة فاتورة تاجر</button>
-</div>
-<div id="supList"></div>
+<div id="page-suppliers" class="wrap" style="display:none">
+<div class="card"><h3>🏭 التجار</h3><input id="supName" placeholder="اسم التاجر"><input id="supPhone" placeholder="رقم التاجر"><button onclick="addSupplier()">+ إضافة تاجر</button><div id="supList"></div></div>
 </div>
 
-<div class="wrap hidden" id="page-moves">
-<h2>الحركات</h2>
-<div class="box" id="moves">مفيش حركات لسه</div>
+<div id="page-moves" class="wrap" style="display:none">
+<div class="card"><h3>💰 الحركات - فلوس داخلة وخارجة</h3>
+<div class="row"><input id="mAmount" type="number" placeholder="المبلغ"><select id="mType"><option value="in">دخل 💵</option><option value="out">خرج 💸</option></select></div>
+<input id="mNote" placeholder="البيان - مثال: بعت حنفية"><button onclick="addMove()">+ تسجيل حركة</button><div id="movesList"></div></div>
 </div>
 
-<div class="wrap hidden" id="page-set">
-<h2>الإعدادات</h2>
-<div class="box"><p>اسم المحل: محل المعلم</p><p>الإدارة: أبو علي وأولاده</p></div>
-<div class="box">
-<h3 style="margin:0 0 8px">🔑 نقل البيانات بكود - زي ببجي</h3>
-<button style="background:#2563eb;color:#fff;width:100%" onclick="genCode()">🔑 توليد كود النقل</button>
-<div class="codeBox" id="codeOut" style="margin-top:10px">الكود هيظهر هنا...</div>
-<button style="background:#16a34a;color:#fff;width:100%;margin-top:8px" onclick="copyCode()">📋 نسخ الكود</button>
-<hr>
-<p><b>عندك كود من موبايل تاني؟ الصقه هنا:</b></p>
-<textarea id="codeIn" placeholder="الصق الكود هنا..."></textarea>
-<button style="background:#f59e0b;color:#fff;width:100%" onclick="importCode()">📥 استقبال الكود وتنزيل البيانات</button>
-</div>
-<div class="box">
-<h3 style="margin:0 0 8px">💬 رسالة المطالبة</h3>
-<textarea id="msgTemplate"></textarea>
-<button class="add" onclick="saveTemplate()">💾 حفظ الرسالة</button>
-<button style="background:#eff6ff;color:#2563eb;width:100%;margin-top:8px" onclick="resetTemplate()">ارجع للرسالة الأصلية</button>
-<div class="box" style="background:#f8fafc"><b>معاينة:</b><div id="preview" style="margin-top:8px"></div></div>
-</div>
-<div class="box"><button style="background:#fee2e2;color:#dc2626;width:100%" onclick="clearAll()">مسح كل البيانات</button></div>
+<div id="page-settings" class="wrap" style="display:none">
+<div class="card"><h3>⚙️ الإعدادات</h3><p>النسخة: v17 - بالتاريخ في الفاتورة</p><button class="red" onclick="if(confirm('متأكد تمسح كل حاجة؟')){localStorage.clear();location.reload()}">مسح كل البيانات</button></div>
 </div>
 
-<div class="nav">
-<div class="active" onclick="show('home',this)"><b>🏠</b>الرئيسية</div>
-<div onclick="show('bills',this)"><b>🧾</b>الفواتير</div>
-<div onclick="show('people',this)"><b>👥</b>الناس</div>
-<div onclick="show('suppliers',this)"><b>🏭</b>التجار</div>
-<div onclick="show('moves',this)"><b>☰</b>الحركات</div>
-<div onclick="show('set',this)"><b>⚙️</b>الإعدادات</div>
-</div>
+<nav>
+<button class="active" onclick="show('home',this)">🏠<br>الرئيسية</button>
+<button onclick="show('bills',this)">🧾<br>الفواتير</button>
+<button onclick="show('people',this)">👥<br>الناس</button>
+<button onclick="show('suppliers',this)">🏭<br>التجار</button>
+<button onclick="show('moves',this)">💰<br>الحركات</button>
+<button onclick="show('settings',this)">⚙️<br>الإعدادات</button>
+</nav>
 
 <script>
-let products=JSON.parse(localStorage.getItem('yasser')||'[]');
-let moves=JSON.parse(localStorage.getItem('yasser_moves')||'[]');
-let cats=JSON.parse(localStorage.getItem('yasser_cats')||'["الأدوات الصحية","أدوات الكهرباء"]');
-let bills=JSON.parse(localStorage.getItem('yasser_bills')||'[]');
-let debts=JSON.parse(localStorage.getItem('yasser_debts')||'[]');
-let suppliers=JSON.parse(localStorage.getItem('yasser_suppliers')||'[]');
-let supBills=JSON.parse(localStorage.getItem('yasser_supBills')||'[]');
-let currentBill=[];
-let editingBillId=null;
-let defaultMsg="السلام عليكم يا {الاسم}، معاك محل المعلم.\nبنفكرك إن باقي عليك {الباقي} جنيه من إجمالي {الاجمالي} جنيه، ودفعت {المدفوع} جنيه.\nيا ريت لو تقدر تعدي علينا في أقرب وقت، وشكراً ليك ❤️";
-let msgTemplate=localStorage.getItem('yasser_msg')||defaultMsg;
-function save(){localStorage.setItem('yasser',JSON.stringify(products));localStorage.setItem('yasser_moves',JSON.stringify(moves));localStorage.setItem('yasser_cats',JSON.stringify(cats));localStorage.setItem('yasser_bills',JSON.stringify(bills));localStorage.setItem('yasser_debts',JSON.stringify(debts));localStorage.setItem('yasser_suppliers',JSON.stringify(suppliers));localStorage.setItem('yasser_supBills',JSON.stringify(supBills));localStorage.setItem('yasser_msg',msgTemplate);render();}
-function show(p,el){document.querySelectorAll('.wrap').forEach(x=>x.classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');document.querySelectorAll('.nav div').forEach(x=>x.classList.remove('active'));el.classList.add('active');}
-function addP(){let n=document.getElementById('pname').value.trim(),buy=Number(document.getElementById('pbuy').value),sell=Number(document.getElementById('psell').value),q=Number(document.getElementById('pqty').value);if(!n||!sell||!q) return alert('اكتب الاسم وسعر البيع والكمية');products.push({id:Date.now(),name:n,buy:buy||0,price:sell,sell:sell,qty:q,cat:'عام'});moves.unshift(n+' - إضافة '+q+' - شراء '+buy+' / بيع '+sell);document.getElementById('pname').value='';document.getElementById('pbuy').value='';document.getElementById('psell').value='';document.getElementById('pqty').value='';save();}
-function sell(id){let p=products.find(x=>x.id===id);if(p.qty>0){p.qty--;moves.unshift(p.name+' - بيع 1 بـ '+(p.sell||p.price));save();}else alert('خلص!');}
-function del(id){if(confirm('تحذف؟')){products=products.filter(x=>x.id!==id);save();}}
-function clearAll(){if(confirm('تمسح كل حاجة؟')){products=[];moves=[];bills=[];debts=[];suppliers=[];supBills=[];save();}}
-function searchForBill(){let s=document.getElementById('bSearch').value.trim().toLowerCase();if(!s){document.getElementById('billSearchRes').innerHTML='';return;}let res=products.filter(x=>x.name.toLowerCase().includes(s)).slice(0,5);document.getElementById('billSearchRes').innerHTML=res.map(p=>`<div class="item"><div><b>${p.name}</b><div class="small">بيع أساسي: ${p.sell||p.price} جنيه - متاح: ${p.qty}</div></div><button class="add" style="width:auto" onclick="addToBill(${p.id})">+ ضيف</button></div>`).join('')||'<p class="small">مفيش نتيجة</p>';}
-function addToBill(id){let p=products.find(x=>x.id===id);let ex=currentBill.find(x=>x.id===id);if(ex){ex.qty++;}else{currentBill.push({id:p.id,name:p.name,price:p.sell||p.price,origPrice:p.sell||p.price,qty:1,size:''});}document.getElementById('bSearch').value='';document.getElementById('billSearchRes').innerHTML='';renderBillItems();}
-function addManual(){let n=document.getElementById('mName').value.trim(),qty=Number(document.getElementById('mQty').value||1),size=document.getElementById('mSize').value.trim(),price=Number(document.getElementById('mPrice').value);if(!n||!price) return alert('اكتب اسم البند وسعر الواحدة');currentBill.push({id:Date.now(),name:n,price:price,origPrice:price,qty:qty,size:size});document.getElementById('mName').value='';document.getElementById('mQty').value=1;document.getElementById('mSize').value='';document.getElementById('mPrice').value='';renderBillItems();}
-function getBillCalc(){let sub=currentBill.reduce((a,x)=>a+x.price*x.qty,0);let disc=Number(document.getElementById('bDiscount').value||0);if(disc<0) disc=0;if(disc>sub) disc=sub;return {sub,disc,total:sub-disc};}
-function renderBillItems(){
-let c=getBillCalc();
-document.getElementById('billSub').textContent=c.sub+' جنيه';
-document.getElementById('billDiscShow').textContent='- '+c.disc+' جنيه';
-document.getElementById('billTotal').textContent=c.total+' جنيه';
-let head=`<div class="billHead"><span>البند</span><span>العدد</span><span>المقاس</span><span>سعر الواحدة</span><span>الإجمالي</span><span></span></div>`;
-document.getElementById('billItems').innerHTML=currentBill.length?`<div class="billCard">${head}`+currentBill.map((it,i)=>`<div class="billRow"><input class="miniName" value="${it.name}" onchange="currentBill[${i}].name=this.value"><input class="mini" type="number" value="${it.qty}" onchange="changeQtyVal(${i},this.value)"><input class="mini" value="${it.size||''}" placeholder="5" onchange="currentBill[${i}].size=this.value;renderBillItems()"><input class="mini" type="number" value="${it.price}" onchange="changePrice(${i},this.value)"><b style="text-align:center">${it.price*it.qty}</b><button class="del" style="padding:6px" onclick="currentBill.splice(${i},1);renderBillItems()">×</button></div>`).join('')+`</div><p class="hint">غير العدد أو المقاس أو سعر الواحدة، والإجمالي هيتحسب لوحده ويتجمع لوحده.</p>`:'<p class="small">لسه مفيش بنود - ابحث وضيف منتج أو ضيف بند يدوي</p>';
+let products=JSON.parse(localStorage.getItem('prods')||'[]');
+let bills=JSON.parse(localStorage.getItem('bills')||'[]');
+let people=JSON.parse(localStorage.getItem('people')||'[]');
+let suppliers=JSON.parse(localStorage.getItem('sups')||'[]');
+let moves=JSON.parse(localStorage.getItem('moves')||'[]');
+let curItems=[];
+let lastBill=null;
+function saveAll(){localStorage.setItem('prods',JSON.stringify(products));localStorage.setItem('bills',JSON.stringify(bills));localStorage.setItem('people',JSON.stringify(people));localStorage.setItem('sups',JSON.stringify(suppliers));localStorage.setItem('moves',JSON.stringify(moves));}
+function show(p,btn){document.querySelectorAll('.wrap').forEach(e=>e.style.display='none');document.getElementById('page-'+p).style.display='block';document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0);}
+function fmtDate(d){return new Date(d).toLocaleString('ar-EG',{timeZone:'Africa/Cairo',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'});}
+function addProduct(){let n=document.getElementById('pName').value.trim();let b=+document.getElementById('pBuy').value||0;let s=+document.getElementById('pSell').value||0;let q=+document.getElementById('pQty').value||0;if(!n||!s)return alert('اكتب اسم المنتج وسعر البيع');products.unshift({name:n,buy:b,sell:s,qty:q});saveAll();render();document.getElementById('pName').value='';document.getElementById('pSell').value='';document.getElementById('pQty').value='';alert('تم إضافة '+n);}
+function render(){
+let q=(document.getElementById('searchProd').value||'').toLowerCase();
+let totQty=products.reduce((a,p)=>a+p.qty,0);
+let totVal=products.reduce((a,p)=>a+p.qty*p.sell,0);
+document.getElementById('summary').innerHTML=`عدد الأصناف: <b>${products.length}</b> | إجمالي القطع: <b>${totQty}</b> | قيمة البضاعة بسعر البيع: <b>${totVal} جنيه</b>`;
+document.getElementById('todayDate').innerHTML='النهاردة: '+fmtDate(new Date());
+let html=products.filter(p=>p.name.toLowerCase().includes(q)).map((p,i)=>`<div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:8px 0"><div><b>${p.name}</b><div class="small">بيع: ${p.sell} | شراء: ${p.buy} | متبقي: ${p.qty}</div></div><button style="width:auto;background:#dc2626;padding:6px 10px" onclick="products.splice(${products.indexOf(p)},1);saveAll();render()">حذف</button></div>`).join('')||'مفيش منتجات لسه';
+document.getElementById('products').innerHTML=html;
+let bh=bills.map((b,i)=>`<div style="border-bottom:1px solid #eee;padding:8px 0"><b>${b.cust}</b> - ${b.total} جنيه - <span class="small">${fmtDate(b.date)}</span><div class="small">${b.items.map(x=>x.name+' ('+x.qty+')').join(' ، ')}</div></div>`).join('')||'مفيش فواتير لسه';
+document.getElementById('billsList').innerHTML=bh;
+document.getElementById('peopleList').innerHTML=people.map((p,i)=>`<div style="border-bottom:1px solid #eee;padding:8px 0"><b>${p.name}</b> - ${p.phone||''} - عليه: <b>${p.debt||0}</b> جنيه <button style="width:auto;padding:6px 10px" onclick="let v=prompt('اكتب المبلغ الجديد عليه',${p.debt||0});if(v!==null){people[${i}].debt=+v;saveAll();render()}">تعديل الدين</button></div>`).join('')||'مفيش ناس لسه';
+document.getElementById('supList').innerHTML=suppliers.map(s=>`<div style="border-bottom:1px solid #eee;padding:6px 0"><b>${s.name}</b> - ${s.phone||''}</div>`).join('')||'مفيش تجار لسه';
+document.getElementById('movesList').innerHTML=moves.map(m=>`<div style="border-bottom:1px solid #eee;padding:6px 0">${m.type=='in'?'🟢 دخل':'🔴 خرج'} <b>${m.amount}</b> - ${m.note} <span class="small">${fmtDate(m.date)}</span></div>`).join('')||'مفيش حركات لسه';
+renderBill();
 }
-function changeQtyVal(i,v){let n=Number(v);if(n>0) currentBill[i].qty=n;else currentBill.splice(i,1);renderBillItems();}
-function changePrice(i,v){let n=Number(v);if(n>=0) currentBill[i].price=n;renderBillItems();}
-function clearBill(){currentBill=[];editingBillId=null;document.getElementById('bDiscount').value=0;document.getElementById('bName').value='';renderBillItems();}
-function addBill(){
-let n=document.getElementById('bName').value.trim(),ty=document.getElementById('bType').value;
-let c=getBillCalc();
-if(!n||!c.total) return alert('اكتب اسم الزبون وضيف بنود');
-let itemsText=currentBill.map(x=>x.name+' - عدد '+x.qty+(x.size?' - مقاس '+x.size:'')+' × '+x.price+' = '+(x.price*x.qty)).join(' + ');
-if(editingBillId){
-let old=bills.find(x=>x.id===editingBillId);
-if(old){old.name=n;old.items=itemsText;old.itemsList=JSON.parse(JSON.stringify(currentBill));old.total=c.total;old.discount=c.disc;old.subtotal=c.sub;old.type=ty;moves.unshift('تعديل فاتورة '+n+' - بقت '+c.total+' جنيه');}
-}else{
-bills.unshift({id:Date.now(),name:n,items:itemsText,itemsList:JSON.parse(JSON.stringify(currentBill)),total:c.total,discount:c.disc,subtotal:c.sub,type:ty,date:new Date().toLocaleDateString('ar-EG')});
-if(ty==='آجل'){debts.unshift({id:Date.now(),name:n,phone:'',total:c.total,paid:0});}
-moves.unshift('فاتورة '+ty+' - '+n+' - '+c.total+' جنيه'+(c.disc?' (خصم '+c.disc+')':''));
-}
-clearBill();save();alert('اتسجلت الفاتورة ✅');
-}
-function editBill(id){
-let b=bills.find(x=>x.id===id);if(!b) return;
-currentBill=JSON.parse(JSON.stringify(b.itemsList||[]));
-currentBill.forEach(x=>{if(!x.origPrice) x.origPrice=x.price;if(x.size===undefined) x.size='';});
-editingBillId=id;
-document.getElementById('bName').value=b.name;
-document.getElementById('bDiscount').value=b.discount||0;
-document.getElementById('bType').value=b.type||'كاش';
-renderBillItems();
-window.scrollTo(0,0);
-alert('الفاتورة اتحملت فوق - عدل العدد والمقاس والسعر والخصم ودوس حفظ');
-}
-function addDebt(){let n=document.getElementById('dName').value.trim(),ph=document.getElementById('dPhone').value.trim(),t=Number(document.getElementById('dTotal').value),pd=Number(document.getElementById('dPaid').value||0);if(!n||!t) return alert('اكتب الاسم والمبلغ');debts.unshift({id:Date.now(),name:n,phone:ph,total:t,paid:pd});document.getElementById('dName').value='';document.getElementById('dPhone').value='';document.getElementById('dTotal').value='';document.getElementById('dPaid').value='';save();}
-function payDebt(id){let d=debts.find(x=>x.id===id);let v=Number(prompt('دفع كام؟',''));if(v){d.paid+=v;moves.unshift(d.name+' دفع قسط '+v+' جنيه');if(d.paid>=d.total) alert('خلص حسابه 🎉');save();}}
-function delDebt(id){if(confirm('تحذف الحساب؟')){debts=debts.filter(x=>x.id!==id);save();}}
-function delBill(id){if(confirm('تحذف الفاتورة؟')){bills=bills.filter(x=>x.id!==id);save();}}
-function addSupplier(){let n=document.getElementById('sName').value.trim(),ph=document.getElementById('sPhone').value.trim();if(!n) return alert('اكتب اسم التاجر');suppliers.unshift({id:Date.now(),name:n,phone:ph});document.getElementById('sName').value='';document.getElementById('sPhone').value='';save();}
-function addSupBill(){let sid=Number(document.getElementById('sSelect').value);let s=suppliers.find(x=>x.id===sid);if(!s) return alert('ضيف تاجر الأول');let items=document.getElementById('sItems').value.trim(),total=Number(document.getElementById('sTotal').value),paid=Number(document.getElementById('sPaid').value||0);if(!total) return alert('اكتب إجمالي الفاتورة');supBills.unshift({id:Date.now(),supId:sid,supName:s.name,items:items,total:total,paid:paid,date:new Date().toLocaleDateString('ar-EG')});moves.unshift('فاتورة شراء من '+s.name+' - '+total+' جنيه - دفعت '+paid);document.getElementById('sItems').value='';document.getElementById('sTotal').value='';document.getElementById('sPaid').value='';save();}
-function paySupBill(id){let b=supBills.find(x=>x.id===id);let v=Number(prompt('دفعت كام للتاجر؟',''));if(v){b.paid+=v;moves.unshift('دفعت لـ '+b.supName+' '+v+' جنيه');if(b.paid>=b.total) alert('خلصت فاتورة '+b.supName+' 🎉');save();}}
-function delSupBill(id){if(confirm('تحذف فاتورة التاجر؟')){supBills=supBills.filter(x=>x.id!==id);save();}}
-function delSupplier(id){if(confirm('تحذف التاجر وفواتيره؟')){suppliers=suppliers.filter(x=>x.id!==id);supBills=supBills.filter(x=>x.supId!==id);save();}}
-function buildMsg(d){let rem=d.total-d.paid;return msgTemplate.replaceAll('{ا
+function showSearch(){let q=document.getElementById('bSearch').value.toLowerCase();if(!q){document.getElementById('searchRes').innerHTML='';return}let f=products.filter(p=>p.name.toLowerCase().includes(q));document.getElementById('searchRes').innerHTML=f.map(p=>`<button class="gray" onclick="addToBill('${p.name}')">${p.name} - ${p.sell} جنيه - متبقي ${p.qty}</button>`).join('')||'مفيش نتيجة';}
+function addToBill(name){let p=products.find(x=>x.name==name);if(!p)return;curItems.push({name:p.name,price:p.sell,qty:1,size:''});renderBill();document.getElementById('bSearch').value='';document.getElementById('searchRes').innerHTML='';}
+function renderBill(){let t=0;document.getElementById('billItems').innerHTML=curItems.map((it,i)=>{let tot=it.qty*it.price;t+=tot;return `<tr><td>${it.name}</td><td><input type="number" value="${it.qty}" style="width:60px" onchange="curItems[${i}].qty=+this.value;renderBill()"></td><td><input placeholder="المقاس" value="${it.size}" style="width:60px" onchange="curItems[${i}].size=this.value"></td><td>${it.price}</td><td>${tot}</td><td><button style="width:auto;background:#dc2626;padding:4px 8px" onclick="curItems.splice(${i},1);renderBill()">x</button></td></tr>`}).join('');document.getElementById('billTotal').innerText=t;}
+function saveBill(){if(!curItems.length)return alert('ضيف منتج الأول');let cust=document.getElementById('bCust').value.trim()||'زبون';let total=curItems.reduce((a,x)=>a+x.qty*x.price,0);let paid=+document.getElementById('bPaid').value||total;let debt=total-paid;let bill={cust,items:[...curItems],total,paid,debt,date:new Date().toISOString()};bills.unshift(bill);lastBill=bill;curItems.forEach(it=>{let p=products.find(x=>x.name==it.name);if(p)p.qty-=it.qty;});if(debt>0){let pr=people.find(p=>p.name==cust);if(pr)pr.debt=(pr.debt||0)+debt;else people.unshift({name:cust,phone:'',debt:debt});}moves.unshift({amount:paid,type:'in',note:'فاتورة '+cust,date:new Date().toISOString()});saveAll();render();document.getElementById('bCust').value='';document.getElementById('bPaid').value='';curItems=[];renderBill();alert('تم حفظ الفاتورة - '+total+' جنيه');}
+function makeImage(){let b=lastBill||bills[0];if(!b)return alert('احفظ فاتورة الأول');let rows=b.items.map(x=>`<tr><td style="padding:8px;border:1px solid #ddd">${x.name}</td><td style="padding:8px;border:1px solid #ddd">${x.qty}</td><td style="padding:8px;border:1px solid #ddd">${x.size||'-'}</td><td style="padding:8px;border:1px solid #ddd">${x.price}</td><td style="padding:8px;border:1px solid #ddd">${x.qty*x.price}</td></tr>`).join('');let html=`<div style="background:#fff;padding:20px;border:2px solid #0f766e;border-radius:14px;text-align:center;font-family:Tahoma;direction:rtl"><h2 style="margin:0;color:#0f766e">محل المعلم</h2><div style="font-size:15px;margin-top:4px;color:#0f766e;font-weight:700">إدارة: أبو علي وأولاده</div><div style="font-size:14px;margin-top:4px;color:#475569">التاريخ: ${fmtDate(b.date)}</div><hr><div style="text-align:right"><b>الزبون:</b> ${b.cust}</div><table style="width:100%;border-collapse:collapse;margin-top:10px"><tr style="background:#0f766e;color:#fff"><th style="padding:8px">المنتج</th><th style="padding:8px">العدد</th><th style="padding:8px">المقاس</th><th style="padding:8px">السعر</th><th style="padding:8px">الإجمالي</th></tr>${rows}</table><div style="text-align:left;font-size:18px;font-weight:800;margin-top:12px">الإجمالي: ${b.total} جنيه</div><div style="text-align:left;font-size:14px">المدفوع: ${b.paid} - الباقي: ${b.debt} جنيه</div><div style="margin-top:14px;font-size:12px;color:#888">شكراً لزيارتك - محل المعلم</div></div>`;document.getElementById('billImg').innerHTML=html+'<p class="small">خد سكرين شوت للفاتورة دي وابعتها للزبون على واتساب</p>';}
+function addPerson(){let n=document.getElementById('personName').value.trim();if(!n)return alert('اكتب الاسم');people.unshift({name:n,phone:document.getElementById('personPhone').value,debt:0});saveAll();render();}
+function addSupplier(){let n=document.getElementById('supName').value.trim();if(!n)return alert('اكتب اسم التاجر');suppliers.unshift({name:n,phone:document.getElementById('supPhone').value});saveAll();render();}
+function addMove(){let a=+document.getElementById('mAmount').value;if(!a)return alert('اكتب المبلغ');moves.unshift({amount:a,type:document.getElementById('mType').value,note:document.getElementById('mNote').value,date:new Date().toISOString()});saveAll();render();}
+render();
+</script>
+</body>
+  </html>
